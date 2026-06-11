@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DELICATA - Coleções</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style/site.css">
+</head>
+<body>
+
+    <!-- =====================
+         CABEÇALHO
+         ===================== -->
+    <header class="header-fashion">
+        <div class="header-container">
+
+            <a href="index.html" class="brand-logo">DELI<span>C</span>ATA</a>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Novidades</a>
+                <a href="roupas.html" class="nav-link ativo">Vestuário</a>
+                <a href="acessorios.html" class="nav-link">Acessórios</a>
+            </nav>
+
+            <!-- Botão hambúrguer (visível só no mobile via CSS) -->
+            <button class="btn-menu-mobile" id="btn-menu-mobile" onclick="toggleMenu()" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="header-utilities">
+                <span class="util-icon">
+                    <img src="assets/imgs/lupa.jpeg" width="30px" alt="Buscar">
+                </span>
+                <button class="btn-carrinho-topo util-icon" id="btn-abrir-carrinho">
+                    <img src="assets/imgs/carrinho.jpeg" alt="Carrinho">
+                    <span class="carrinho-badge" id="carrinho-badge">0</span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- =====================
+         BANNER INTERNO
+         ===================== -->
+    <section class="banner-interno">
+        <div class="banner-text">
+            <div class="banner-tag">Outono / Inverno 2025</div>
+            <h1>Nossas Coleções</h1>
+            <p>Elegância em cada detalhe</p>
+        </div>
+    </section>
+
+
+    <!-- =====================
+         SEÇÃO DE PRODUTOS
+         ===================== -->
+    <section class="section-produtos" id="colecoes">
+
+        <div class="section-titulo">
+            <h2>Todas as Peças</h2>
+            <p>Explore nossa coleção completa</p>
+        </div>
+
+        <!-- Filtros de categoria -->
+        <div class="filtros-container">
+            <button class="btn-filtro ativo" data-filtro="todos"    onclick="filtrarCategoria('todos')">Todos</button>
+            <button class="btn-filtro"        data-filtro="Vestidos" onclick="filtrarCategoria('vestidos')">Conjuntos</button>
+            <button class="btn-filtro"        data-filtro="blusas"   onclick="filtrarCategoria('blusas')">Blusas</button>
+            <button class="btn-filtro"        data-filtro="saias"    onclick="filtrarCategoria('saias')">Saias e Shorts</button>
+        </div>
+
+        <!-- Grade com 3 colunas para página de coleções -->
+        <div class="grade-produtos cols-3">
+
+
+            <!-- ===== VESTIDOS ===== -->
+
+            <div class="card-produto" data-categoria="vestidos">
+                <div class="produto-imagem">
+                    <span class="produto-tag">Novo</span>
+                    <img src="assets/imgs/chamise.jpeg" alt="Chamise">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Chamise</p>
+                    <p class="produto-descricao">Estilo country chic</p>
+                    <p class="produto-preco">R$ 149,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Chamise', 149.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-produto" data-categoria="vestidos">
+                <div class="produto-imagem">
+                    <span class="produto-tag">Novo</span>
+                    <img src="assets/imgs/conjuntoazul.jpeg" alt="Macaquinho Azul">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Macaquinho Azul</p>
+                    <p class="produto-descricao">Conjunto azul com detalhes em renda</p>
+                    <p class="produto-preco">R$ 119,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Macaquinho Azul', 119.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-produto" data-categoria="vestidos">
+                <div class="produto-imagem">
+                    <span class="produto-tag">Novo</span>
+                    <img src="assets/imgs/conjuntobranco.jpeg" alt="Macaquinho branco">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Macaquinho branco</p>
+                    <p class="produto-descricao">Macaquinho Branco elegante</p>
+                    <p class="produto-preco">R$ 119,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Macaquinho branco', 119.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-produto" data-categoria="vestidos">
+                <div class="produto-imagem">
+                    <span class="produto-tag">Novo</span>
+                    <img src="assets/imgs/conjuntocourinho.jpeg" alt="Conjunto Couro">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Conjunto Couro</p>
+                    <p class="produto-descricao">Couro ecológico com strass</p>
+                    <p class="produto-preco">R$ 129,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Conjunto Couro', 129.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-produto" data-categoria="vestidos">
+                <div class="produto-imagem">
+                    <span class="produto-tag">Novo</span>
+                    <img src="assets/imgs/macacao.jpeg" alt="Macacão Rosa">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Macacão Rosa</p>
+                    <p class="produto-descricao">Estilo sofisticado</p>
+                    <p class="produto-preco">R$ 119,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Macacão Rosa', 119.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-produto" data-categoria="vestidos">
+                <div class="produto-imagem">
+                    <span class="produto-tag">Novo</span>
+                    <img src="assets/imgs/macaquinho.jpeg" alt="Macaquinho Marrom">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Macaquinho Marrom</p>
+                    <p class="produto-descricao">Estilo casual</p>
+                    <p class="produto-preco">R$ 99,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Macaquinho Marrom', 99.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-produto" data-categoria="vestidos">
+                <div class="produto-imagem">
+                    <span class="produto-tag">Novo</span>
+                    <img src="assets/imgs/plussizeazul.jpeg" alt="Macaquinho Plus Size">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Macaquinho Plus Size</p>
+                    <p class="produto-descricao">Azul bicolor</p>
+                    <p class="produto-preco">R$ 109,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G1</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G2</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G3</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Macaquinho Plus Size', 109.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-produto" data-categoria="vestidos">
+                <div class="produto-imagem">
+                    <span class="produto-tag">Novo</span>
+                    <img src="assets/imgs/plussizemarrom.jpeg" alt="Macacão Marrom Plus Size">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Macacão Marrom Plus Size</p>
+                    <p class="produto-descricao">Bicolor marinho</p>
+                    <p class="produto-preco">R$ 119,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G1</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G2</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G3</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Macacão Marrom Plus Size', 119.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-produto" data-categoria="vestidos">
+                <div class="produto-imagem">
+                    <span class="produto-tag">Novo</span>
+                    <img src="assets/imgs/vestido.jpeg" alt="Vestido Longo Floral Rosa">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Vestido Longo Floral Rosa</p>
+                    <p class="produto-descricao">Floral • Longo</p>
+                    <p class="produto-preco">R$ 119,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Vestido Longo Floral Rosa', 119.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-produto" data-categoria="vestidos">
+                <div class="produto-imagem">
+                    <span class="produto-tag">Novo</span>
+                    <img src="assets/imgs/vestido-preto.jpeg" alt="Vestido Preto">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Vestido Preto</p>
+                    <p class="produto-descricao">Simples • Curto</p>
+                    <p class="produto-preco">R$ 179,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Vestido Preto', 179.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+            <div class="card-produto" data-categoria="vestidos">
+                <div class="produto-imagem">
+                    <span class="produto-tag">Novo</span>
+                    <img src="assets/imgs/tulecinza.jpeg" alt="Vestido Cinza">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Vestido Cinza</p>
+                    <p class="produto-descricao">Simples • Curto</p>
+                    <p class="produto-preco">R$ 109,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Vestido Cinza', 109.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+            <!-- ===== BLUSAS ===== -->
+
+            <div class="card-produto" data-categoria="blusas">
+                <div class="produto-imagem">
+                    <span class="produto-tag">Novo</span>
+                    <img src="assets/imgs/blaser.png" alt="Blazer Verde">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Blazer Verde</p>
+                    <p class="produto-descricao">Tecido premium</p>
+                    <p class="produto-preco">R$ 89,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Blazer Verde', 89.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-produto" data-categoria="blusas">
+                <div class="produto-imagem">
+                    <img src="assets/imgs/blazer vermelho.png" alt="Blazer Vermelho">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Blazer Vermelho</p>
+                    <p class="produto-descricao">Tecido premium</p>
+                    <p class="produto-preco">R$ 89,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Blazer Vermelho', 89.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-produto" data-categoria="blusas">
+                <div class="produto-imagem">
+                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
+                    <img src="assets/imgs/blazerrosa.png" alt="Blazer Rosa">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Blazer Rosa</p>
+                    <p class="produto-descricao">Tecido premium</p>
+                    <p class="produto-preco">R$ 89,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Blazer Rosa', 89.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+            <div class="card-produto" data-categoria="blusas">
+                <div class="produto-imagem">
+                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
+                    <img src="assets/imgs/blusapreta.png" alt="Blusa Preta">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Blusa Preta</p>
+                    <p class="produto-descricao">Elegante e confortável</p>
+                    <p class="produto-preco">R$ 49,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Blusa Preta', 49.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+            <div class="card-produto" data-categoria="blusas">
+                <div class="produto-imagem">
+                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
+                    <img src="assets/imgs/blusatulepreta.jpeg" alt="Blusa Preta">
+                </div>
+                 <div class="produto-info">
+                    <p class="produto-nome">Blusa Tule Preta</p>
+                    <p class="produto-descricao">Elegante e confortável</p>
+                    <p class="produto-preco">R$ 29,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Blusa Tule Preta', 29.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+            <div class="card-produto" data-categoria="blusas">
+                <div class="produto-imagem">
+                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
+                    <img src="assets/imgs/tulecinza.jpeg" alt="Blusa Cinza">
+                </div>
+                 <div class="produto-info">
+                    <p class="produto-nome">Blusa Tule Cinza</p>
+                    <p class="produto-descricao">Elegante e confortável</p>
+                    <p class="produto-preco">R$ 29,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Blusa Tule Cinza', 29.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <!-- SAIAS --> 
+
+            <div class="card-produto" data-categoria="saias">
+                <div class="produto-imagem">
+                    <img src="assets/imgs/tulepreto2.jpeg" alt="Saia Xadrez">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Saia Xadrez</p>
+                    <p class="produto-descricao">Saia xadrez conjunto tule preto</p>
+                    <p class="produto-preco">R$ 29,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Saia Xadrez', 29.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-produto" data-categoria="saias">
+                <div class="produto-imagem">
+                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
+                    <img src="assets/imgs/blusatulepreta.jpeg" alt="Saia de couro">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Short/Saia Couro</p>
+                    <p class="produto-descricao">Couro de primeira linha</p>
+                    <p class="produto-preco">R$ 79,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Short/Saia', 79.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+                    <div class="card-produto" data-categoria="saias">
+                <div class="produto-imagem">
+                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
+                    <img src="assets/imgs/short.jpeg" alt="SHORT">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Short</p>
+                    <p class="produto-descricao">Shorts com detalhes brancos</p>
+                    <p class="produto-preco">R$ 54,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Short', 54.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+                        <div class="card-produto" data-categoria="saias">
+                <div class="produto-imagem">
+                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
+                    <img src="assets/imgs/saia.jpeg" alt="Saia Xadrez">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Saia Xadrez</p>
+                    <p class="produto-descricao">Xadrez Básico</p>
+                    <p class="produto-preco">R$ 29,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Short/Saia', 79.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+        </div>
+    <!-- =====================
+         REDES SOCIAIS
+         ===================== -->
+    <section class="social-engage-section">
+        <p class="social-title">Acompanhe nossas novidades e compre pelo chat</p>
+        <div class="social-buttons-container">
+            <a href="https://www.instagram.com/delicata.moda.e.acessorio/" class="social-btn btn-instagram">Instagram</a>
+            <a href="#" class="social-btn btn-tiktok">TikTok</a>
+            <a href="https://wa.me/5517992679114" class="social-btn btn-whatsapp">Chamar no WhatsApp</a>
+        </div>
+    </section>
+
+
+    <!-- =====================
+         RODAPÉ
+         ===================== -->
+    <footer>
+        <p>©️ 2025 <span>DELICATA</span> — Todos os direitos reservados.</p>
+    </footer>
+
+
+    <!-- OVERLAY -->
+    <div class="overlay" id="overlay" onclick="fecharCarrinho()"></div>
+
+
+    <!-- CARRINHO LATERAL -->
+    <div class="carrinho-lateral" id="carrinho-lateral">
+        <div class="carrinho-header">
+            <h2>Carrinho</h2>
+            <button class="btn-fechar" id="btn-fechar-carrinho">✕</button>
+        </div>
+        <div class="carrinho-itens" id="lista-itens">
+            <div class="carrinho-vazio" id="msg-vazio">
+                <p>🛍️</p><br>
+                <p>Seu carrinho está vazio</p>
+            </div>
+        </div>
+        <div class="carrinho-footer">
+            <div class="total">
+                <span>Total</span>
+                <span id="valor-total">R$ 0,00</span>
+            </div>
+            <button class="btn-finalizar" onclick="enviarAoWhatsapp()">
+                📱 Finalizar no WhatsApp
+            </button>
+        </div>
+    </div>
+
+
+    <!-- NOTIFICAÇÃO -->
+    <div class="notificacao" id="notificacao">
+        ✓ Item adicionado ao carrinho
+    </div>
+  <!-- =====================
+         RODAPÉ
+         ===================== -->
+    <footer>
+        <p>© 2025 <span>DELICATA</span> — Todos os direitos reservados.</p>
+    </footer>
+    <script src="assets/js/site.js"></script>
+</body>
+</html>

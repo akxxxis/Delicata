@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DELICATA - Sua Marca de Roupas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style/site.css">
+</head>
+<body>
+
+    <!-- =====================
+         CABEÇALHO
+         ===================== -->
+    <header class="header-fashion">
+        <div class="header-container">
+
+            <a href="index.html" class="brand-logo">DELI<span>C</span>ATA</a>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link" onclick="irPara('novidades')">Novidades</a>
+                <a href="roupas.html" class="nav-link">Vestuário</a>
+                <a href="acessorios.html" class="nav-link">Acessórios</a>
+            </nav>
+
+            <!-- Botão hambúrguer (visível só no mobile via CSS) -->
+            <button class="btn-menu-mobile" id="btn-menu-mobile" onclick="toggleMenu()" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="header-utilities">
+                <span class="util-icon">
+                    <img src="assets/imgs/lupa.jpeg" width="30px" alt="Buscar">
+                </span>
+                <button class="btn-carrinho-topo util-icon" id="btn-abrir-carrinho">
+                    <img src="assets/imgs/carrinho.jpeg" alt="Carrinho">
+                    <span class="carrinho-badge" id="carrinho-badge">0</span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- =====================
+         BANNER PRINCIPAL
+         ===================== -->
+    <section class="banner-container">
+        <div class="banner-text">
+            <div class="banner-tag">Nova Coleção</div>
+            <h1>Tendências</h1>
+            <p>Se vista com elegância</p>
+            <a href="roupas.html" class="banner-btn" onclick="irPara('novidades')">Ver Coleção</a>
+        </div>
+    </section>
+
+
+    <!-- =====================
+         SEÇÃO DE PRODUTOS
+         ===================== -->
+    <section class="section-produtos" id="novidades">
+
+        <div class="section-titulo">
+            <h2>Novidades</h2>
+            <p>Peças selecionadas para você</p>
+        </div>
+
+        <div class="grade-produtos">
+
+           <div class="produto-info">
+                    <p class="produto-nome">Blazer Vermelho</p>
+                    <p class="produto-descricao">Tecido premium</p>
+                    <p class="produto-preco">R$ 89,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Blazer Vermelho', 89.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+            <!-- Produto 2 -->
+            <div class="card-produto">
+                <div class="produto-imagem">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" alt="Blazer Slim">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Blazer Slim Estruturado</p>
+                    <p class="produto-descricao">Alfaiataria fina</p>
+                    <p class="produto-preco">R$ 279,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho esgotado" disabled>G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Blazer Slim Estruturado', 279.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produto 3 -->
+            <div class="card-produto">
+                <div class="produto-imagem">
+                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=600&q=80" alt="Calça Palazzo">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Calça Palazzo Crepe</p>
+                    <p class="produto-descricao">Fluida e elegante</p>
+                    <p class="produto-preco">R$ 149,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Calça Palazzo Crepe', 149.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produto 4 -->
+            <div class="card-produto">
+                <div class="produto-imagem">
+                    <span class="produto-tag">Novo</span>
+                    <img src="https://images.unsplash.com/photo-1475180098004-ca77a66827be?auto=format&fit=crop&w=600&q=80" alt="Blusa Cetim">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Blusa Cetim Perolado</p>
+                    <p class="produto-descricao">Tecido premium</p>
+                    <p class="produto-preco">R$ 119,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho esgotado" disabled>P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Blusa Cetim Perolado', 119.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================
+         REDES SOCIAIS
+         ===================== -->
+    <section class="social-engage-section">
+        <p class="social-title">Acompanhe nossas novidades e compre pelo chat</p>
+        <div class="social-buttons-container">
+            <a href="https://www.instagram.com/delicata.moda.e.acessorio/" class="social-btn btn-instagram">Instagram</a>
+            <a href="https://www.tiktok.com/@delicata.moda.e.acessorio" class="social-btn btn-tiktok">TikTok</a>
+            <a href="https://wa.me/5517992679114" class="social-btn btn-whatsapp">Chamar no WhatsApp</a>
+        </div>
+    </section>
+
+
+    <!-- =====================
+         RODAPÉ
+         ===================== -->
+    <footer>
+        <p>© 2025 <span>DELICATA</span> — Todos os direitos reservados.</p>
+    </footer>
+
+
+    <!-- OVERLAY -->
+    <div class="overlay" id="overlay" onclick="fecharCarrinho()"></div>
+
+
+    <!-- CARRINHO LATERAL -->
+    <div class="carrinho-lateral" id="carrinho-lateral">
+        <div class="carrinho-header">
+            <h2>Carrinho</h2>
+            <button class="btn-fechar" id="btn-fechar-carrinho">✕</button>
+        </div>
+        <div class="carrinho-itens" id="lista-itens">
+            <div class="carrinho-vazio" id="msg-vazio">
+                <p>🛍️</p><br>
+                <p>Seu carrinho está vazio</p>
+            </div>
+        </div>
+        <div class="carrinho-footer">
+            <div class="total">
+                <span>Total</span>
+                <span id="valor-total">R$ 0,00</span>
+            </div>
+            <button class="btn-finalizar" onclick="enviarAoWhatsapp()">
+                📱 Finalizar no WhatsApp
+            </button>
+        </div>
+    </div>
+
+
+    <!-- NOTIFICAÇÃO -->
+    <div class="notificacao" id="notificacao">
+        ✓ Item adicionado ao carrinho
+    </div>
+
+    <script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DELICATA - Coleções</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style/site.css">
+</head>
+<body>
+
+    <!-- =====================
+         CABEÇALHO
+         ===================== -->
+    <header class="header-fashion">
+        <div class="header-container">
+
+            <a href="index.html" class="brand-logo">DELI<span>C</span>ATA</a>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Novidades</a>
+                <a href="roupas.html" class="nav-link">Coleções</a>
+                <a href="acessorios.html" class="nav-link ativo">Acessórios</a>
+            </nav>
+
+            <!-- Botão hambúrguer (visível só no mobile via CSS) -->
+            <button class="btn-menu-mobile" id="btn-menu-mobile" onclick="toggleMenu()" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="header-utilities">
+                <span class="util-icon">
+                    <img src="assets/imgs/lupa.jpeg" width="30px" alt="Buscar">
+                </span>
+                <button class="btn-carrinho-topo util-icon" id="btn-abrir-carrinho">
+                    <img src="assets/imgs/carrinho.jpeg" alt="Carrinho">
+                    <span class="carrinho-badge" id="carrinho-badge">0</span>
+                </button>
+            </div>
+            
+        </div>
+    </header>
+
+
+    <!-- =====================
+         BANNER INTERNO
+         ===================== -->
+    <section class="banner-interno">
+        <div class="banner-text">
+            <div class="banner-tag">Outono / Inverno 2025</div>
+            <h1>Nossas Coleções</h1>
+            <p>Elegância em cada detalhe</p>
+        </div>
+    </section>
+
+    <section class="section-produtos" id="colecoes">
+    <!-- =====================
+         SEÇÃO DE PRODUTOS
+         ===================== -->
+
+        <div class="section-titulo">
+            <h2>Todas as Peças</h2>
+            <p>Explore nossa coleção completa</p>
+        </div>
+
+        <!-- Filtros de categoria -->
+        <div class="filtros-container">
+            <button class="btn-filtro ativo" data-filtro="todos"    onclick="filtrarCategoria('todos')">Todos</button>
+            <button class="btn-filtro"        data-filtro="Relógios" onclick="filtrarCategoria('Relógios')">Relógios</button>
+            <button class="btn-filtro"        data-filtro="Bolsas"   onclick="filtrarCategoria('Bolsas')">Bolsas</button>
+            <button class="btn-filtro"        data-filtro="Cintos"    onclick="filtrarCategoria('Cintos')">Cintos</button>
+        </div>
+
+    <div class="grade-produtos cols-3">
+         
+            <div class="card-produto" data-categoria="Bolsas">
+                <div class="produto-imagem">
+                    <span class="produto-tag">Novo</span>
+                    <img src="assets/imgs/bolsamarrom.png" alt="Bolsa Couro">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Bolsa Couro</p>
+                    <p class="produto-descricao">Couro ecológico • Único</p>
+                    <p class="produto-preco">R$ 69,90</p>
+                    <button class="btn-adicionar" onclick="adicionarAoCarrinho('Bolsa Couro', 69.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-produto" data-categoria="Bolsas">
+                <div class="produto-imagem">
+                    <img src="assets/imgs/bolsamarromsemalça.png" alt="bolsa couro sem alça">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Bolsa Couro Sem Alça</p>
+                    <p class="produto-descricao">Couro legítimo </p>
+                    <p class="produto-preco">R$ 69,90</p>
+                    <button class="btn-adicionar" onclick="adicionarAoCarrinho('Bolsa Couro Sem Alça', 69.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-produto" data-categoria="Bolsas">
+                <div class="produto-imagem">
+                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
+                    <img src="assets/imgs/bolsamarromebranca.png" alt="Bolsa Marrom e Branca Couro">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Bolsa Marrom e Branca Couro</p>
+                    <p class="produto-descricao">Couro legítimo • Único</p>
+                    <p class="produto-preco">R$ 69,90</p>
+                    <button class="btn-adicionar" onclick="adicionarAoCarrinho('Bolsa Marrom e Branca Couro', 69.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+             <div class="card-produto" data-categoria="Bolsas">
+                <div class="produto-imagem">
+                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
+                    <img src="assets/imgs/bolsapreta.png" alt="Bolsa Preta">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Bolsa Preta Couro</p>
+                    <p class="produto-descricao">Couro legítimo • Único</p>
+                    <p class="produto-preco">R$ 69,90</p>
+                    <button class="btn-adicionar" onclick="adicionarAoCarrinho('Bolsa Preta Couro', 69.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+             <div class="card-produto" data-categoria="Bolsas">
+                <div class="produto-imagem">
+                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
+                    <img src="assets/imgs/bolsapreta2.png" alt="Bolsa Preta 2">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Bolsa Preta de Couro com detalhes dourados</p>
+                    <p class="produto-descricao">Couro legítimo • Único</p>
+                    <p class="produto-preco">R$ 69,90</p>
+                    <button class="btn-adicionar" onclick="adicionarAoCarrinho('Bolsa Preta de Couro com detalhes dourados', 69.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+             <div class="card-produto" data-categoria="Relógios">
+                <div class="produto-imagem">
+                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
+                    <img src="assets/imgs/relogioprata.png" alt="Relógio de Prata">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Kit Relógio de Prata</p>
+                    <p class="produto-descricao">100% prata • Único</p>
+                    <p class="produto-preco">R$ 39,90</p>
+                    <button class="btn-adicionar" onclick="adicionarAoCarrinho('Kit Relógio de Prata', 39.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+             <div class="card-produto" data-categoria="Relógios">
+                <div class="produto-imagem">
+                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
+                    <img src="assets/imgs/relogioouro.png" alt="Kit Relógio de Ouro">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Kit Relógio dourado</p>
+                    <p class="produto-descricao">kit dourado elegante • Único</p>
+                    <p class="produto-preco">R$ 39,90</p>
+                    <button class="btn-adicionar" onclick="adicionarAoCarrinho('Kit Relógio dourado', 39.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+             <div class="card-produto" data-categoria="Cintos">
+                <div class="produto-imagem">
+                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
+                    <img src="assets/imgs/blusatulepreta.jpeg" alt="Cinto">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Cinto de couro</p>
+                    <p class="produto-descricao">100% couro Com detalhes dourados • Único</p>
+                    <p class="produto-preco">R$ 39,90</p>
+                    <button class="btn-adicionar" onclick="adicionarAoCarrinho('Cinto de couro', 39.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+    
+    </div>
+    </section>
+      <!-- =====================
+         RODAPÉ
+         ===================== -->
+    <footer>
+        <p>© 2025 <span>DELICATA</span> — Todos os direitos reservados.</p>
+    </footer>
+    <script src="assets/js/site.js"></script>
+</body>

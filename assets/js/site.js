@@ -1,4 +1,114 @@
-/// ======================================
+// ======================================
+// BUSCA — filtra cards pelo nome/descrição
+// ======================================
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const header = document.querySelector('.header-fashion');
+    if (!header) return;
+
+    // --- Injeta HTML da barra logo após o header ---
+    const barraHTML = `
+        <div id="barra-busca-wrapper">
+            <input type="text" id="input-busca" placeholder="Buscar produto..." autocomplete="off" />
+            <button id="btn-fechar-busca" aria-label="Fechar busca">✕</button>
+        </div>`;
+    header.insertAdjacentHTML('afterend', barraHTML);
+
+    const barraWrapper   = document.getElementById('barra-busca-wrapper');
+    const inputBusca     = document.getElementById('input-busca');
+    const btnFecharBusca = document.getElementById('btn-fechar-busca');
+
+    // --- Clique na lupa abre/fecha a barra ---
+    // Seleciona o <span> pai da lupa (funciona independente do browser)
+    document.querySelectorAll('.util-icon').forEach(function (el) {
+        if (el.querySelector('img[alt="Buscar"]')) {
+            el.style.cursor = 'pointer';
+            el.addEventListener('click', function () {
+                const estaAberta = barraWrapper.classList.toggle('aberta');
+                if (estaAberta) {
+                    inputBusca.focus();
+                } else {
+                    limparBusca();
+                }
+            });
+        }
+    });
+
+    // --- Fecha ao clicar no X ---
+    btnFecharBusca.addEventListener('click', function () {
+        barraWrapper.classList.remove('aberta');
+        limparBusca();
+    });
+
+    // --- Filtra em tempo real ---
+    inputBusca.addEventListener('input', function () {
+        const termo = this.value.toLowerCase().trim();
+        const cards = document.querySelectorAll('.card-produto');
+        let encontrou = false;
+
+        cards.forEach(function (card) {
+            const nome = (card.querySelector('.produto-nome') || {}).textContent || '';
+            const desc = (card.querySelector('.produto-descricao') || {}).textContent || '';
+            const bate = nome.toLowerCase().includes(termo) || desc.toLowerCase().includes(termo);
+
+            card.style.display = (termo === '' || bate) ? '' : 'none';
+            if (bate || termo === '') encontrou = true;
+        });
+
+        // Mensagem de vazio
+        let msgNenhum = document.getElementById('msg-sem-resultado');
+        if (!encontrou && termo !== '') {
+            if (!msgNenhum) {
+                msgNenhum = document.createElement('p');
+                msgNenhum.id = 'msg-sem-resultado';
+                msgNenhum.textContent = 'Nenhum produto encontrado.';
+                const grade = document.querySelector('.grade-produtos');
+                if (grade) grade.parentElement.appendChild(msgNenhum);
+            }
+            msgNenhum.style.display = 'block';
+        } else {
+            if (msgNenhum) msgNenhum.style.display = 'none';
+        }
+    });
+
+    // --- Enter: scroll suave até o primeiro resultado com destaque ---
+    inputBusca.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        const primeiro = document.querySelector('.card-produto[style=""], .card-produto:not([style*="none"])');
+        // Pega o primeiro card visível
+        const cards = document.querySelectorAll('.card-produto');
+        let alvo = null;
+        for (let i = 0; i < cards.length; i++) {
+            if (cards[i].style.display !== 'none') {
+                alvo = cards[i];
+                break;
+            }
+        }
+        if (!alvo) return;
+
+        // Scroll suave até o card
+        alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        // Animação de destaque (pulsa a borda rosa)
+        alvo.classList.add('card-destaque');
+        setTimeout(function () {
+            alvo.classList.remove('card-destaque');
+        }, 1800);
+    });
+
+    function limparBusca() {
+        inputBusca.value = '';
+        document.querySelectorAll('.card-produto').forEach(function (c) {
+            c.style.display = '';
+        });
+        const msgNenhum = document.getElementById('msg-sem-resultado');
+        if (msgNenhum) msgNenhum.style.display = 'none';
+    }
+});
+
+
+// ======================================
 // MENU HAMBÚRGUER (mobile)
 // ======================================
 
@@ -38,12 +148,16 @@ const notificacao = document.getElementById('notificacao');
 // ABRIR E FECHAR O CARRINHO
 // ======================================
 
-btnAbrir.addEventListener('click', function () {
-    carrinho.classList.add('aberto');
-    overlay.classList.add('ativo');
-});
+if (btnAbrir) {
+    btnAbrir.addEventListener('click', function () {
+        carrinho.classList.add('aberto');
+        overlay.classList.add('ativo');
+    });
+}
 
-btnFechar.addEventListener('click', fecharCarrinho);
+if (btnFechar) {
+    btnFechar.addEventListener('click', fecharCarrinho);
+}
 
 function fecharCarrinho() {
     carrinho.classList.remove('aberto');
@@ -183,7 +297,7 @@ function enviarAoWhatsapp() {
         return;
     }
 
-    const numero = '5517997514664';
+    const numero = '5517992679114';
     const texto  = `Olá! Gostaria de finalizar minha compra:\n\n${mensagem}\nTotal: R$ ${total.toFixed(2).replace('.', ',')}`;
     const url    = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
 

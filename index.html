@@ -67,8 +67,14 @@
             <p>Peças selecionadas para você</p>
         </div>
 
-        <div class="grade-produtos">
+        <div class="grade-produtos cols-4">
 
+            <!-- Produto 1 -->
+          <div class="card-produto" data-categoria="blazers">
+                <div class="produto-imagem">
+                    <span class="produto-tag">Novo</span>
+                    <img src="assets/imgs/blazer vermelho.png" alt="Blazer Vermelho">
+                </div>  
            <div class="produto-info">
                     <p class="produto-nome">Blazer Vermelho</p>
                     <p class="produto-descricao">Tecido premium</p>
@@ -85,73 +91,68 @@
                 </div>
             </div>
             <!-- Produto 2 -->
-            <div class="card-produto">
-                <div class="produto-imagem">
-                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" alt="Blazer Slim">
-                </div>
-                <div class="produto-info">
-                    <p class="produto-nome">Blazer Slim Estruturado</p>
-                    <p class="produto-descricao">Alfaiataria fina</p>
-                    <p class="produto-preco">R$ 279,90</p>
-                    <p class="tamanhos-label">Tamanho</p>
-                    <div class="tamanhos-grupo">
-                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
-                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
-                        <button class="btn-tamanho esgotado" disabled>G</button>
-                    </div>
-                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Blazer Slim Estruturado', 279.90, this)">
-                        + Adicionar
-                    </button>
-                </div>
-            </div>
-
-            <!-- Produto 3 -->
-            <div class="card-produto">
-                <div class="produto-imagem">
-                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
-                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=600&q=80" alt="Calça Palazzo">
-                </div>
-                <div class="produto-info">
-                    <p class="produto-nome">Calça Palazzo Crepe</p>
-                    <p class="produto-descricao">Fluida e elegante</p>
-                    <p class="produto-preco">R$ 149,90</p>
-                    <p class="tamanhos-label">Tamanho</p>
-                    <div class="tamanhos-grupo">
-                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
-                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
-                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
-                    </div>
-                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Calça Palazzo Crepe', 149.90, this)">
-                        + Adicionar
-                    </button>
-                </div>
-            </div>
-
-            <!-- Produto 4 -->
-            <div class="card-produto">
+             <div class="card-produto" data-categoria="vestidos">
                 <div class="produto-imagem">
                     <span class="produto-tag">Novo</span>
-                    <img src="https://images.unsplash.com/photo-1475180098004-ca77a66827be?auto=format&fit=crop&w=600&q=80" alt="Blusa Cetim">
+                    <img src="assets/imgs/vestido.jpeg" alt="Vestido Longo Floral Rosa">
                 </div>
                 <div class="produto-info">
-                    <p class="produto-nome">Blusa Cetim Perolado</p>
-                    <p class="produto-descricao">Tecido premium</p>
+                    <p class="produto-nome">Vestido Longo Floral Rosa</p>
+                    <p class="produto-descricao">Floral • Longo</p>
                     <p class="produto-preco">R$ 119,90</p>
                     <p class="tamanhos-label">Tamanho</p>
                     <div class="tamanhos-grupo">
-                        <button class="btn-tamanho esgotado" disabled>P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
                         <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
                         <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
                     </div>
-                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Blusa Cetim Perolado', 119.90, this)">
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Vestido Longo Floral Rosa', 119.90, this)">
                         + Adicionar
                     </button>
                 </div>
             </div>
 
+
+            <!-- Produto 3 -->
+             <div class="card-produto" data-categoria="saias">
+                <div class="produto-imagem">
+                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
+                    <img src="assets/imgs/saia.jpeg" alt="Saia Xadrez">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Saia Xadrez</p>
+                    <p class="produto-descricao">Xadrez Básico</p>
+                    <p class="produto-preco">R$ 29,90</p>
+                    <p class="tamanhos-label">Tamanho</p>
+                    <div class="tamanhos-grupo">
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">P</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">M</button>
+                        <button class="btn-tamanho" onclick="selecionarTamanho(this)">G</button>
+                    </div>
+                    <button class="btn-adicionar" disabled onclick="adicionarAoCarrinho('Saia Xadrez', 29.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+ 
+            <!-- Produto 4 -->
+            <div class="card-produto" data-categoria="Bolsas">
+                <div class="produto-imagem">
+                    <span class="produto-tag" style="background-color:#c0a060;">Promo</span>
+                    <img src="assets/imgs/bolsapreta2.png" alt="Bolsa Preta 2">
+                </div>
+                <div class="produto-info">
+                    <p class="produto-nome">Bolsa Preta de Couro com detalhes dourados</p>
+                    <p class="produto-descricao">Couro legítimo • Único</p>
+                    <p class="produto-preco">R$ 69,90</p>
+                    <button class="btn-adicionar" onclick="adicionarAoCarrinho('Bolsa Preta de Couro com detalhes dourados', 69.90, this)">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+ 
         </div>
     </section>
-
 
     <!-- =====================
          REDES SOCIAIS

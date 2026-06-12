@@ -1005,3 +1005,85 @@ footer span {
         height: 260px;
     }
 }
+
+/* ===================================
+   BARRA DE BUSCA
+   =================================== */
+#barra-busca-wrapper {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    background-color: var(--branco);
+    border-bottom: 1px solid var(--rosa-claro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 20px;
+    position: sticky;
+    top: 65px;
+    z-index: 99;
+    box-shadow: 0 4px 12px rgba(212,138,148,0.08);
+}
+
+#barra-busca-wrapper.aberta {
+    max-height: 70px;
+    padding: 14px 20px;
+}
+
+#input-busca {
+    flex: 1;
+    max-width: 500px;
+    margin: 0 auto;
+    border: none;
+    border-bottom: 1.5px solid var(--rosa);
+    outline: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--preto);
+    background: transparent;
+    padding: 6px 0;
+}
+
+#input-busca::placeholder {
+    color: #bbb;
+    font-size: 12px;
+}
+
+#btn-fechar-busca {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--cinza);
+    transition: color 0.2s;
+    position: absolute;
+    right: 24px;
+}
+
+#btn-fechar-busca:hover {
+    color: var(--rosa);
+}
+
+#msg-sem-resultado {
+    text-align: center;
+    color: var(--cinza);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 40px;
+    font-style: italic;
+}
+
+/* Animação de destaque ao pressionar Enter na busca */
+@keyframes pulso-destaque {
+    0%   { box-shadow: 0 0 0 0 rgba(212, 138, 148, 0.7); transform: translateY(0); }
+    30%  { box-shadow: 0 0 0 10px rgba(212, 138, 148, 0.3); transform: translateY(-4px); }
+    60%  { box-shadow: 0 0 0 18px rgba(212, 138, 148, 0); transform: translateY(-2px); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 138, 148, 0); transform: translateY(0); }
+}
+
+.card-destaque {
+    animation: pulso-destaque 1.8s ease forwards;
+    outline: 2px solid var(--rosa);
+}

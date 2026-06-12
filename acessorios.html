@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DELICATA - Coleções</title>
+    <title>DELICATA - Acessórios</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -49,8 +49,8 @@
          ===================== -->
     <section class="banner-interno">
         <div class="banner-text">
-            <div class="banner-tag">Outono / Inverno 2025</div>
-            <h1>Nossas Coleções</h1>
+            <div class="banner-tag">Coleção 2026</div>
+            <h1>Nossas Peças</h1>
             <p>Elegância em cada detalhe</p>
         </div>
     </section>
@@ -197,5 +197,35 @@
     <footer>
         <p>© 2025 <span>DELICATA</span> — Todos os direitos reservados.</p>
     </footer>
+       <!-- OVERLAY -->
+    <div class="overlay" id="overlay" onclick="fecharCarrinho()"></div>
+
+    <!-- CARRINHO LATERAL -->
+    <div class="carrinho-lateral" id="carrinho-lateral">
+        <div class="carrinho-header">
+            <h2>Carrinho</h2>
+            <button class="btn-fechar" id="btn-fechar-carrinho">✕</button>
+        </div>
+        <div class="carrinho-itens" id="lista-itens">
+            <div class="carrinho-vazio" id="msg-vazio">
+                <p>🛍️</p><br>
+                <p>Seu carrinho está vazio</p>
+            </div>
+        </div>
+        <div class="carrinho-footer">
+            <div class="total">
+                <span>Total</span>
+                <span id="valor-total">R$ 0,00</span>
+            </div>
+            <button class="btn-finalizar" onclick="enviarAoWhatsapp()">
+                📱 Finalizar no WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- NOTIFICAÇÃO -->
+    <div class="notificacao" id="notificacao">
+        ✓ Item adicionado ao carrinho
+    </div>
     <script src="assets/js/site.js"></script>
 </body>
